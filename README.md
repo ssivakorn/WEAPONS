@@ -8,7 +8,7 @@ of HTTPS and other web encryption-related mechanisms, namely:
 
 * HTTPS
 * HTTPS Redirection
-* HSTS (HSTS directives e.g., ``Max-Age``, ``includeSubdomain``)
+* HSTS (HSTS directives e.g., ``max-age``, ``includeSubDomains``)
 * HSTS Preload (``Preloaded``)
 * Secure Cookie
 
@@ -16,7 +16,7 @@ of HTTPS and other web encryption-related mechanisms, namely:
 WEAPONS is implemented with Python 3.7+ and mainly built on Selenium Web Driver
 (https://selenium-python.readthedocs.io/). Selenium is an open-source browser
 automation framework. Please see our ``requirements.txt`` for required
-dependencies. We recommend to install WEAPON with virtual environment
+dependencies. We recommend installing WEAPONS in a virtual environment
 (https://docs.python.org/3/library/venv.html).
 
 
@@ -51,10 +51,67 @@ where
 $ python3 weapons.py webdriver/chromedriver "https://ibanking.bangkokbank.com"
 ```
 
-We also include some examples of report generated from WEAPONS in
-https://github.com/ssivakorn/WEAPONS/tree/master/examples.
+See the [example reports](examples/) for sample output.
+
+## Citation
+
+If you use WEAPONS in your research, please cite the version you consulted.
+
+### English Version
+
+Suphannee Sivakorn, Patsita Sirawongphatsara, and Nuttaya Rujiratanapat.
+[Web Encryption Analysis of Internet Banking Websites in Thailand](https://ieeexplore.ieee.org/abstract/document/9268302).
+JCSSE 2020, pp. 139–144. [doi:10.1109/JCSSE49651.2020.9268302](https://doi.org/10.1109/JCSSE49651.2020.9268302)
+
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@inproceedings{sivakorn2020web,
+  author    = {Sivakorn, Suphannee and
+               Sirawongphatsara, Patsita and
+               Rujiratanapat, Nuttaya},
+  title     = {Web Encryption Analysis of Internet Banking Websites in {Thailand}},
+  booktitle = {2020 17th International Joint Conference on Computer Science and Software Engineering (JCSSE)},
+  year      = {2020},
+  pages     = {139--144},
+  doi       = {10.1109/JCSSE49651.2020.9268302}
+}
+```
+
+</details>
+
+### Thai Version (ภาษาไทย)
+
+Suphannee Sivakorn, Nuttaya Rujiratanapat, Patsita Sirawongphatsara, Sakulchai Saramat,
+Yotsapat Ruangpaisarn, and Chanond Duangpayap.
+[An Empirical Study of the Internet Banking Web Encryption in Thailand](https://li01.tci-thaijo.org/index.php/researchjournal2rmutto/article/view/251996).
+*Rajamangala University of Technology Tawan-ok Research Journal*, vol. 15, no. 1, pp. 97–116, June 2022.
+
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@article{sivakorn2022empirical,
+  author    = {Sivakorn, Suphannee and
+               Rujiratanapat, Nuttaya and
+               Sirawongphatsara, Patsita and
+               Saramat, Sakulchai and
+               Ruangpaisarn, Yotsapat and
+               Duangpayap, Chanond},
+  title     = {An Empirical Study of the Internet Banking Web Encryption in {Thailand}},
+  journal   = {Rajamangala University of Technology Tawan-ok Research Journal},
+  year      = {2022},
+  month     = jun,
+  volume    = {15},
+  number    = {1},
+  pages     = {97--116},
+  url       = {https://li01.tci-thaijo.org/index.php/researchjournal2rmutto/article/view/251996}
+}
+```
+
+</details>
 
 ## Questions?
 Feel free to use issue to contact us for any questions, concerns as well as
 report any bugs or suggest new features.
-
