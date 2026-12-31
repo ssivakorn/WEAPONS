@@ -1,60 +1,135 @@
 # WEAPONS
+
 **W**eb **E**ncryption **A**nalysis **P**rogram for **ON**line **S**ervices
 
 ## What is WEAPONS?
-WEAPONS is a novel black-box testing tool for evaluating the completeness and
-correctness of web encryption deployment which includes the deployment
-of HTTPS and other web encryption-related mechanisms, namely:
 
-* HTTPS
-* HTTPS Redirection
-* HSTS (HSTS directives e.g., ``Max-Age``, ``includeSubdomain``)
-* HSTS Preload (``Preloaded``)
-* Secure Cookie
+WEAPONS is a Python research tool that records HTTP responses during a Chrome
+page load and summarizes them in an HTML report. The report groups responses
+by domain and highlights HTTP Strict Transport Security (HSTS) headers.
+
+You can [explore the sample reports](examples/) without installing WEAPONS.
+The [research papers](#citation) describe the broader study of internet banking
+websites in Thailand.
 
 ## Installation
-WEAPONS is implemented with Python 3.7+ and mainly built on Selenium Web Driver
-(https://selenium-python.readthedocs.io/). Selenium is an open-source browser
-automation framework. Please see our ``requirements.txt`` for required
-dependencies. We recommend to install WEAPON with virtual environment
-(https://docs.python.org/3/library/venv.html).
 
+The original research setup used Python 3.7+ and Chrome 80. Compatibility
+with current browsers and Python releases has not been verified. The
+[dependency list](requirements.txt) pins Selenium, Selenium Wire, and the
+other Python packages used by the project.
 
-### Dependencies
-Here we list our dependencies. To see the most recent updated, please refer to
-``requirements.txt``.
+From the repository root, create a virtual environment and install the
+dependencies. These commands use a macOS or Linux shell.
 
-* Python 3.7+
-* Selenium (https://pypi.org/project/selenium/)
-* Selenium-wire (https://pypi.org/project/selenium-wire/)
-* TLDExtract (https://pypi.org/project/tldextract/)
-* yattag (https://pypi.org/project/yattag/)
-
-### Web Driver
-We opt for Chromium WebDriver, so we can leverage the rich functionality of the browser engine. 
-Specifically we build on top of Google Chrome Version 80.0. The WebDriver can
-be downloaded from https://chromedriver.chromium.org/downloads.
-
-
-
-### Getting Started
-To run, navigate to ``src`` and 
-```
-$ python3 weapons.py <WEBDRIVER> <URL>
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-where
-* ``<WEBDRIVER>`` is the location of unzipped downloaded webdriver (see above).
-* ``<URL>`` is a URL of testing website e.g.,
+You also need Google Chrome and a compatible ChromeDriver executable.
 
-```
-$ python3 weapons.py webdriver/chromedriver "https://ibanking.bangkokbank.com"
+## Getting Started
+
+Use a site you own or have permission to test. From the repository root,
+replace the first argument with the path to ChromeDriver and the second
+with your site's full URL.
+
+```sh
+python src/weapons.py /path/to/chromedriver "https://your-site.example"
 ```
 
-We also include some examples of report generated from WEAPONS in
-https://github.com/ssivakorn/WEAPONS/tree/master/examples.
+## Reading the report
+
+WEAPONS prints the report filename when it finishes. Open the file in your
+browser from the directory where you ran the command. For example, the URL
+above produces `your-site.example.html`.
+
+Reports use the requested hostname, without the port, path, or query string.
+**Running WEAPONS again for the same hostname overwrites the previous report.**
+Save a copy first if you want to compare runs.
+
+| Report section | What it contains |
+| --- | --- |
+| Strict Transport Security | Unique combinations of host and HSTS header value observed under the requested site's registered domain. |
+| Response Headers | URLs, HTTP status codes, and response headers for that domain and its subdomains. |
+| Other Response Headers | The same details for responses from other domains. |
+
+The report includes only requests that received a response during the capture.
+An empty HSTS section means no matching header was observed in that capture.
+The tool does not check browser preload lists or automatically grade redirect
+and cookie policies.
+
+**Before sharing a report**, remove cookie values, tokens, and sensitive URL
+parameters. The report includes full response headers, including `Set-Cookie`.
+
+## License
+
+WEAPONS is available under the [MIT License](LICENSE).
+
+## Citation
+
+If you use WEAPONS in your research, please cite the version you consulted.
+
+### English Version
+
+Suphannee Sivakorn, Patsita Sirawongphatsara, and Nuttaya Rujiratanapat.
+[Web Encryption Analysis of Internet Banking Websites in Thailand](https://ieeexplore.ieee.org/abstract/document/9268302).
+JCSSE 2020, pp. 139–144. [doi:10.1109/JCSSE49651.2020.9268302](https://doi.org/10.1109/JCSSE49651.2020.9268302)
+
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@inproceedings{sivakorn2020web,
+  author    = {Sivakorn, Suphannee and
+               Sirawongphatsara, Patsita and
+               Rujiratanapat, Nuttaya},
+  title     = {Web Encryption Analysis of Internet Banking Websites in {Thailand}},
+  booktitle = {2020 17th International Joint Conference on Computer Science and Software Engineering (JCSSE)},
+  year      = {2020},
+  pages     = {139--144},
+  doi       = {10.1109/JCSSE49651.2020.9268302}
+}
+```
+
+</details>
+
+### Thai Version (ภาษาไทย)
+
+Suphannee Sivakorn, Nuttaya Rujiratanapat, Patsita Sirawongphatsara, Sakulchai Saramat,
+Yotsapat Ruangpaisarn, and Chanond Duangpayap.
+[An Empirical Study of the Internet Banking Web Encryption in Thailand](https://li01.tci-thaijo.org/index.php/researchjournal2rmutto/article/view/251996).
+*Rajamangala University of Technology Tawan-ok Research Journal*, vol. 15, no. 1, pp. 97–116, June 2022.
+
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@article{sivakorn2022empirical,
+  author    = {Sivakorn, Suphannee and
+               Rujiratanapat, Nuttaya and
+               Sirawongphatsara, Patsita and
+               Saramat, Sakulchai and
+               Ruangpaisarn, Yotsapat and
+               Duangpayap, Chanond},
+  title     = {An Empirical Study of the Internet Banking Web Encryption in {Thailand}},
+  journal   = {Rajamangala University of Technology Tawan-ok Research Journal},
+  year      = {2022},
+  month     = jun,
+  volume    = {15},
+  number    = {1},
+  pages     = {97--116},
+  url       = {https://li01.tci-thaijo.org/index.php/researchjournal2rmutto/article/view/251996}
+}
+```
+
+</details>
 
 ## Questions?
-Feel free to use issue to contact us for any questions, concerns as well as
-report any bugs or suggest new features.
 
+[Open an issue](https://github.com/ssivakorn/WEAPONS/issues) to ask a question,
+suggest a feature, or report a bug. For bugs, include your operating system,
+Python, Chrome, and ChromeDriver versions, along with the expected behavior
+and any redacted error messages.

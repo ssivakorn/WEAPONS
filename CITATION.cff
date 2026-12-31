@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use WEAPONS in your research, please cite the conference paper below."
+title: "WEAPONS: Web Encryption Analysis Program for ONline Services"
+type: software
+authors:
+  - family-names: Sivakorn
+    given-names: Suphannee
+repository-code: "https://github.com/ssivakorn/WEAPONS"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  authors:
+    - family-names: Sivakorn
+      given-names: Suphannee
+    - family-names: Sirawongphatsara
+      given-names: Patsita
+    - family-names: Rujiratanapat
+      given-names: Nuttaya
+  title: "Web Encryption Analysis of Internet Banking Websites in Thailand"
+  collection-title: "2020 17th International Joint Conference on Computer Science and Software Engineering (JCSSE)"
+  year: 2020
+  start: 139
+  end: 144
+  doi: "10.1109/JCSSE49651.2020.9268302"
