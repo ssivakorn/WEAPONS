@@ -36,5 +36,5 @@ try:
 
 finally:
     pass
-html_report.generate()
+print(f"Report saved to {html_report.generate()}")
 driver.close()

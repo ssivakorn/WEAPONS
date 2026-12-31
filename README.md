@@ -1,57 +1,72 @@
 # WEAPONS
+
 **W**eb **E**ncryption **A**nalysis **P**rogram for **ON**line **S**ervices
 
 ## What is WEAPONS?
-WEAPONS is a novel black-box testing tool for evaluating the completeness and
-correctness of web encryption deployment which includes the deployment
-of HTTPS and other web encryption-related mechanisms, namely:
 
-* HTTPS
-* HTTPS Redirection
-* HSTS (HSTS directives e.g., ``max-age``, ``includeSubDomains``)
-* HSTS Preload (``Preloaded``)
-* Secure Cookie
+WEAPONS is a Python research tool that records HTTP responses during a Chrome
+page load and summarizes them in an HTML report. The report groups responses
+by domain and highlights HTTP Strict Transport Security (HSTS) headers.
+
+You can [explore the sample reports](examples/) without installing WEAPONS.
+The [research papers](#citation) describe the broader study of internet banking
+websites in Thailand.
 
 ## Installation
-WEAPONS is implemented with Python 3.7+ and mainly built on Selenium Web Driver
-(https://selenium-python.readthedocs.io/). Selenium is an open-source browser
-automation framework. Please see our ``requirements.txt`` for required
-dependencies. We recommend installing WEAPONS in a virtual environment
-(https://docs.python.org/3/library/venv.html).
 
+The original research setup used Python 3.7+ and Chrome 80. Compatibility
+with current browsers and Python releases has not been verified. The
+[dependency list](requirements.txt) pins Selenium, Selenium Wire, and the
+other Python packages used by the project.
 
-### Dependencies
-Here we list our dependencies. To see the most recent updated, please refer to
-``requirements.txt``.
+From the repository root, create a virtual environment and install the
+dependencies. These commands use a macOS or Linux shell.
 
-* Python 3.7+
-* Selenium (https://pypi.org/project/selenium/)
-* Selenium-wire (https://pypi.org/project/selenium-wire/)
-* TLDExtract (https://pypi.org/project/tldextract/)
-* yattag (https://pypi.org/project/yattag/)
-
-### Web Driver
-We opt for Chromium WebDriver, so we can leverage the rich functionality of the browser engine. 
-Specifically we build on top of Google Chrome Version 80.0. The WebDriver can
-be downloaded from https://chromedriver.chromium.org/downloads.
-
-
-
-### Getting Started
-To run, navigate to ``src`` and 
-```
-$ python3 weapons.py <WEBDRIVER> <URL>
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-where
-* ``<WEBDRIVER>`` is the location of unzipped downloaded webdriver (see above).
-* ``<URL>`` is a URL of testing website e.g.,
+You also need Google Chrome and a compatible ChromeDriver executable.
 
-```
-$ python3 weapons.py webdriver/chromedriver "https://ibanking.bangkokbank.com"
+## Getting Started
+
+Use a site you own or have permission to test. From the repository root,
+replace the first argument with the path to ChromeDriver and the second
+with your site's full URL.
+
+```sh
+python src/weapons.py /path/to/chromedriver "https://your-site.example"
 ```
 
-See the [example reports](examples/) for sample output.
+## Reading the report
+
+WEAPONS prints the report filename when it finishes. Open the file in your
+browser from the directory where you ran the command. For example, the URL
+above produces `your-site.example.html`.
+
+Reports use the requested hostname, without the port, path, or query string.
+**Running WEAPONS again for the same hostname overwrites the previous report.**
+Save a copy first if you want to compare runs.
+
+| Report section | What it contains |
+| --- | --- |
+| Strict Transport Security | Unique combinations of host and HSTS header value observed under the requested site's registered domain. |
+| Response Headers | URLs, HTTP status codes, and response headers for that domain and its subdomains. |
+| Other Response Headers | The same details for responses from other domains. |
+
+The report includes only requests that received a response during the capture.
+An empty HSTS section means no matching header was observed in that capture.
+The tool does not check browser preload lists or automatically grade redirect
+and cookie policies.
+
+**Before sharing a report**, remove cookie values, tokens, and sensitive URL
+parameters. The report includes full response headers, including `Set-Cookie`.
+
+## License
+
+WEAPONS is available under the [MIT License](LICENSE).
 
 ## Citation
 
@@ -113,5 +128,8 @@ Yotsapat Ruangpaisarn, and Chanond Duangpayap.
 </details>
 
 ## Questions?
-Feel free to use issue to contact us for any questions, concerns as well as
-report any bugs or suggest new features.
+
+[Open an issue](https://github.com/ssivakorn/WEAPONS/issues) to ask a question,
+suggest a feature, or report a bug. For bugs, include your operating system,
+Python, Chrome, and ChromeDriver versions, along with the expected behavior
+and any redacted error messages.

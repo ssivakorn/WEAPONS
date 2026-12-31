@@ -1,3 +1,6 @@
+import re
+from urllib.parse import urlsplit
+
 import tldextract
 from yattag import Doc
 
@@ -120,9 +123,8 @@ class Report():
                 self.print_hsts()
                 self.print_req_response()
 
-        with open('output.html', 'w') as fp:
+        hostname = urlsplit(self._url).hostname or 'output'
+        filename = re.sub(r'[^a-z0-9._-]', '_', hostname) + '.html'
+        with open(filename, 'w', encoding='utf-8') as fp:
             fp.write(self._doc.getvalue())
-
-        #return doc.getvalue()
-
-
+        return filename
