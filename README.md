@@ -78,8 +78,7 @@ Suphannee Sivakorn, Patsita Sirawongphatsara, and Nuttaya Rujiratanapat.
 [Web Encryption Analysis of Internet Banking Websites in Thailand](https://ieeexplore.ieee.org/abstract/document/9268302).
 JCSSE 2020, pp. 139–144. [doi:10.1109/JCSSE49651.2020.9268302](https://doi.org/10.1109/JCSSE49651.2020.9268302)
 
-<details>
-<summary>BibTeX</summary>
+**BibTeX**
 
 ```bibtex
 @inproceedings{sivakorn2020web,
@@ -94,8 +93,6 @@ JCSSE 2020, pp. 139–144. [doi:10.1109/JCSSE49651.2020.9268302](https://doi.org
 }
 ```
 
-</details>
-
 ### Thai Version (ภาษาไทย)
 
 Suphannee Sivakorn, Nuttaya Rujiratanapat, Patsita Sirawongphatsara, Sakulchai Saramat,
@@ -103,8 +100,7 @@ Yotsapat Ruangpaisarn, and Chanond Duangpayap.
 [An Empirical Study of the Internet Banking Web Encryption in Thailand](https://li01.tci-thaijo.org/index.php/researchjournal2rmutto/article/view/251996).
 *Rajamangala University of Technology Tawan-ok Research Journal*, vol. 15, no. 1, pp. 97–116, June 2022.
 
-<details>
-<summary>BibTeX</summary>
+**BibTeX**
 
 ```bibtex
 @article{sivakorn2022empirical,
@@ -124,8 +120,6 @@ Yotsapat Ruangpaisarn, and Chanond Duangpayap.
   url       = {https://li01.tci-thaijo.org/index.php/researchjournal2rmutto/article/view/251996}
 }
 ```
-
-</details>
 
 ## Questions?
 
