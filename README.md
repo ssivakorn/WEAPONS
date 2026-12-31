@@ -2,6 +2,15 @@
 
 **W**eb **E**ncryption **A**nalysis **P**rogram for **ON**line **S**ervices
 
+[![Latest version tag](https://img.shields.io/github/v/tag/ssivakorn/WEAPONS?label=version)](https://github.com/ssivakorn/WEAPONS/tags)
+[![MIT license](https://img.shields.io/github/license/ssivakorn/WEAPONS)](LICENSE)
+[![Original setup with Python 3.7+](https://img.shields.io/badge/Original%20setup-Python%203.7%2B-3776AB?logo=python&logoColor=white)](#installation)
+[![Chrome browser](https://img.shields.io/badge/Browser-Chrome-4285F4?logo=googlechrome&logoColor=white)](#installation)
+[![Last commit](https://img.shields.io/github/last-commit/ssivakorn/WEAPONS)](https://github.com/ssivakorn/WEAPONS/commits/main/)
+
+[![IEEE JCSSE 2020 paper](https://img.shields.io/badge/IEEE-JCSSE%202020-00629B)](https://doi.org/10.1109/JCSSE49651.2020.9268302)
+[![RMUTTO Research Journal 2022 article](https://img.shields.io/badge/RMUTTO-Journal%202022-darkgreen)](https://li01.tci-thaijo.org/index.php/researchjournal2rmutto/article/view/251996)
+
 ## What is WEAPONS?
 
 WEAPONS is a Python research tool that records HTTP responses during a Chrome
